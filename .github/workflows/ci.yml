@@ -6,9 +6,18 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-gcc:
-    name: Build image (gcc)
+  build-image:
+    name: Build image (${{ matrix.arch }})
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            toolchain: ""
+          - arch: aarch64
+            toolchain: llvm
 
     steps:
       - name: Checkout
@@ -17,7 +26,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential curl git nasm xorriso mtools gdisk dos2unix
+          sudo apt-get install -y build-essential clang lld curl git nasm xorriso mtools gdisk dos2unix
 
       - name: Normalize script permissions
         run: |
@@ -25,7 +34,7 @@ jobs:
           dos2unix kernel/get-deps
 
       - name: Build ISO image
-        run: make -j2
+        run: make ARCH=${{ matrix.arch }} TOOLCHAIN=${{ matrix.toolchain }} -j2
 
   build-clang:
     name: Build kernel (clang)

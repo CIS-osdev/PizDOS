@@ -102,7 +102,7 @@ kernel/.deps-obtained:
 
 .PHONY: kernel
 kernel: kernel/.deps-obtained
-	$(MAKE) -C kernel
+	$(MAKE) -C kernel ARCH=$(ARCH) TOOLCHAIN=$(TOOLCHAIN) TOOLCHAIN_PREFIX=$(TOOLCHAIN_PREFIX)
 
 $(IMAGE_NAME).iso: limine-binary/limine kernel
 	rm -rf iso_root

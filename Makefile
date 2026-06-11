@@ -4,6 +4,9 @@ ARCH := x86_64
 
 QEMUFLAGS := -m 1G -smp 2
 
+QEMU_VIRTIO_DISK_X86_64 = -drive if=none,format=raw,file=$(IMAGE_NAME).hdd,id=disk0 -device virtio-blk-pci,drive=disk0
+QEMU_VIRTIO_DISK_AARCH64 = -drive if=none,format=raw,file=$(IMAGE_NAME).hdd,id=disk0 -device virtio-blk-device,drive=disk0
+
 override IMAGE_NAME := $(ARCH)
 
 HOST_CC := cc
@@ -37,7 +40,7 @@ run-hdd-x86_64: edk2-ovmf-bins $(IMAGE_NAME).hdd
 	qemu-system-$(ARCH) \
 		-M q35 \
 		-drive if=pflash,unit=0,format=raw,file=edk2-ovmf-bins/ovmf-code-$(ARCH).fd,readonly=on \
-		-hda $(IMAGE_NAME).hdd \
+		$(QEMU_VIRTIO_DISK_X86_64) \
 		$(QEMUFLAGS)
 
 .PHONY: run-aarch64
@@ -63,7 +66,7 @@ run-hdd-aarch64: edk2-ovmf-bins $(IMAGE_NAME).hdd
 		-device usb-kbd \
 		-device usb-tablet \
 		-drive if=pflash,unit=0,format=raw,file=edk2-ovmf-bins/ovmf-code-$(ARCH).fd,readonly=on \
-		-hda $(IMAGE_NAME).hdd \
+		$(QEMU_VIRTIO_DISK_AARCH64) \
 		$(QEMUFLAGS)
 
 .PHONY: run-bios

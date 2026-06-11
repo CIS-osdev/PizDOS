@@ -56,3 +56,6 @@ dkms.conf
 /edk2-ovmf-bins
 /limine-binary
 *.iso
+*.hdd
+*.raw
+*.qcow2

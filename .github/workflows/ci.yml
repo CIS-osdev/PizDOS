@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-gcc:
+    name: Build image (gcc)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential curl git nasm xorriso mtools gdisk
+
+      - name: Build ISO image
+        run: make -j2
+
+  build-clang:
+    name: Build kernel (clang)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld curl git xorriso
+
+      - name: Build kernel dependencies
+        run: ./kernel/get-deps
+
+      - name: Build kernel
+        run: make -C kernel -j2 TOOLCHAIN=llvm

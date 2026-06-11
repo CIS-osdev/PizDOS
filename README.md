@@ -1,5 +1,7 @@
 # PizDOS
 
+[![CI](https://github.com/CIS-osdev/PizDOS/actions/workflows/ci.yml/badge.svg)](https://github.com/CIS-osdev/PizDOS/actions/workflows/ci.yml)
+
 - Платформа: QEMU virt (AMD64 + ARM64)
 - Язык: C (стандарт C11)
 - Загрузчик: Limine (последняя версия)

@@ -98,7 +98,7 @@ limine-binary/limine:
 		LIBS="$(HOST_LIBS)"
 
 kernel/.deps-obtained:
-	./kernel/get-deps
+	bash kernel/get-deps
 
 .PHONY: kernel
 kernel: kernel/.deps-obtained
